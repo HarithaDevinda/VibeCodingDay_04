@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCSC Student Toolkit | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- 4. Navigation Bar Enhancement -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="OIP (6).jfif" alt="UCSC Logo" class="ucsc-logo">
+            <span>Student<b>Toolkit</b></span>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="#" id="nav-gpa" class="active">
+                    <i data-lucide="calculator"></i> GPA Calc
+                </a>
+            </li>
+            <li>
+                <a href="#" id="nav-timer">
+                    <i data-lucide="timer"></i> Study Timer
+                </a>
+            </li>
+        </ul>
+        <div class="nav-right">
+            <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                <i data-lucide="moon"></i>
+            </button>
+            <div class="avatar">JD</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 2. Interactive Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="section-title"><i data-lucide="calendar"></i> Upcoming Events</h3>
+                <ul id="event-list">
+                    <li class="event-card">
+                        <span class="event-tag">Exam</span>
+                        <p class="event-name">Advanced Calculus</p>
+                        <span class="event-date">Mar 15, 10:00 AM</span>
+                    </li>
+                    <li class="event-card">
+                        <span class="event-tag">Project</span>
+                        <p class="event-name">AI Neural Network</p>
+                        <span class="event-date">Mar 20, 11:59 PM</span>
+                    </li>
+                    <li class="event-card">
+                        <span class="event-tag">Quiz</span>
+                        <p class="event-name">Quantum Mechanics</p>
+                        <span class="event-date">Mar 22, 02:30 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- 3. Dashboard Content -->
+        <main class="main-content">
+            <!-- GPA Calculator -->
+            <div id="gpa-tool" class="tool-view">
+                <header class="tool-header">
+                    <h1>GPA Calculator</h1>
+                    <p>Track your academic success at UCSC.</p>
+                </header>
+                
+                <div class="card">
+                    <div id="gpa-rows" class="rows-container">
+                        <div class="gpa-row header-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; font-weight: 700; color: var(--text-muted); margin-bottom: 10px; padding: 0 10px;">
+                            <span>Subject</span>
+                            <span>Grade</span>
+                            <span>Credits</span>
+                        </div>
+                        <div class="gpa-row" style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-bottom: 12px;">
+                            <input type="text" placeholder="e.g. Mathematics" class="input-field">
+                            <input type="text" placeholder="A" class="input-field grade">
+                            <input type="text" value="3" class="input-field credits">
+                        </div>
+                    </div>
+                    
+                    <div class="card-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+                        <button id="add-row" class="btn btn-ghost">
+                            <i data-lucide="plus"></i> Add Subject
+                        </button>
+                        <button id="calculate-gpa" class="btn btn-primary">
+                            Calculate My GPA
+                        </button>
+                    </div>
+
+                    <div id="result-box" class="result-display">
+                        <span style="font-weight: 700; color: var(--text-muted); text-transform: uppercase; font-size: 0.8rem;">Current GPA</span>
+                        <div id="gpa-result">0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Timer -->
+            <div id="timer-tool" class="tool-view" style="display: none;">
+                <header class="tool-header">
+                    <h1>Focus Session</h1>
+                    <p>UCSC Pomodoro: Master your study time.</p>
+                </header>
+
+                <div class="card" style="display: flex; flex-direction: column; align-items: center; padding: 3rem 2rem;">
+                    <!-- Timer Modes -->
+                    <div class="timer-modes" style="display: flex; gap: 0.5rem; margin-bottom: 2rem; background: var(--bg); padding: 0.5rem; border-radius: 12px; border: 1px solid var(--border);">
+                        <button class="btn btn-ghost mode-btn active" data-time="25" style="padding: 8px 16px; font-size: 0.85rem;">Work</button>
+                        <button class="btn btn-ghost mode-btn" data-time="5" style="padding: 8px 16px; font-size: 0.85rem;">Short Break</button>
+                        <button class="btn btn-ghost mode-btn" data-time="15" style="padding: 8px 16px; font-size: 0.85rem;">Long Break</button>
+                    </div>
+
+                    <div class="timer-visual" style="text-align: center; margin-bottom: 2rem;">
+                        <div class="timer-display" id="timer-display">25:00</div>
+                        <div style="font-weight: 700; letter-spacing: 0.2em; color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">REMAINING TIME</div>
+                    </div>
+                    
+                    <div class="timer-actions" style="display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 350px;">
+                        <button id="start-timer" class="btn btn-primary btn-xl">
+                            <i data-lucide="play"></i> Start Session
+                        </button>
+                        <div style="display: flex; gap: 1rem;">
+                            <button id="pause-timer" class="btn btn-ghost" style="flex: 1;">
+                                <i data-lucide="pause"></i> Pause
+                            </button>
+                            <button id="reset-timer" class="btn btn-ghost" style="flex: 1;">
+                                <i data-lucide="rotate-ccw"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Session Stats -->
+                    <div class="timer-stats" style="margin-top: 2.5rem; display: flex; gap: 2rem; color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">
+                        <div style="text-align: center;">
+                            <div id="sessions-count" style="font-size: 1.5rem; color: var(--primary); font-weight: 800;">0</div>
+                            <div style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em;">Sessions Done</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div id="total-focus-time" style="font-size: 1.5rem; color: var(--primary); font-weight: 800;">0m</div>
+                            <div style="text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.1em;">Total Focus</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <audio id="timer-bell" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
